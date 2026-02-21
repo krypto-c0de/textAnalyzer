@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "landing/index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "app/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "app/dist"
+      }
+    },
+    {
+      "src": "api/*.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/app/(.*)", "dest": "/app/dist/$1" },
+    { "src": "/app",      "dest": "/app/dist/index.html" },
+    { "src": "/(.*)",     "dest": "/landing/index.html" }
+  ]
+}
